@@ -1,0 +1,341 @@
+using System;
+using System.Windows.Forms;
+using System.Drawing;
+
+namespace RealizarOperaciones
+{
+    public partial class FormOperaciones : Form
+    {
+        private Label labelTitulo;
+        private Label labelNum1, labelNum2;
+        private TextBox textBoxNum1, textBoxNum2;
+        private GroupBox groupBoxOperaciones;
+        private RadioButton rbSuma, rbResta, rbMultiplicacion, rbDivision, rbPotencia, rbRaiz;
+        private Button buttonCalcular, buttonLimpiar;
+        private Label labelResultado;
+        private TextBox textBoxResultado;
+        private ListBox listBoxHistorial;
+        private Label labelHistorial;
+
+        public FormOperaciones()
+        {
+            InitializeComponent();
+        }
+
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+
+            // Título
+            labelTitulo = new Label();
+            labelTitulo.Text = "Calculadora de Operaciones Matemáticas";
+            labelTitulo.Font = new Font("Microsoft Sans Serif", 16F, FontStyle.Bold);
+            labelTitulo.ForeColor = Color.DarkBlue;
+            labelTitulo.Location = new Point(50, 20);
+            labelTitulo.Size = new Size(400, 30);
+            labelTitulo.TextAlign = ContentAlignment.MiddleCenter;
+
+            // Inputs
+            labelNum1 = new Label();
+            labelNum1.Text = "Primer número:";
+            labelNum1.Location = new Point(50, 70);
+            labelNum1.Size = new Size(100, 20);
+
+            textBoxNum1 = new TextBox();
+            textBoxNum1.Location = new Point(150, 70);
+            textBoxNum1.Size = new Size(100, 20);
+            textBoxNum1.KeyPress += ValidarNumero_KeyPress;
+
+            labelNum2 = new Label();
+            labelNum2.Text = "Segundo número:";
+            labelNum2.Location = new Point(270, 70);
+            labelNum2.Size = new Size(100, 20);
+
+            textBoxNum2 = new TextBox();
+            textBoxNum2.Location = new Point(380, 70);
+            textBoxNum2.Size = new Size(100, 20);
+            textBoxNum2.KeyPress += ValidarNumero_KeyPress;
+
+            // Grupo de operaciones
+            groupBoxOperaciones = new GroupBox();
+            groupBoxOperaciones.Text = "Selecciona la operación";
+            groupBoxOperaciones.Location = new Point(50, 110);
+            groupBoxOperaciones.Size = new Size(430, 100);
+            groupBoxOperaciones.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+
+            rbSuma = new RadioButton();
+            rbSuma.Text = "Suma (+)";
+            rbSuma.Location = new Point(20, 25);
+            rbSuma.Size = new Size(80, 20);
+            rbSuma.Checked = true;
+
+            rbResta = new RadioButton();
+            rbResta.Text = "Resta (-)";
+            rbResta.Location = new Point(120, 25);
+            rbResta.Size = new Size(80, 20);
+
+            rbMultiplicacion = new RadioButton();
+            rbMultiplicacion.Text = "Multiplicación (×)";
+            rbMultiplicacion.Location = new Point(220, 25);
+            rbMultiplicacion.Size = new Size(130, 20);
+
+            rbDivision = new RadioButton();
+            rbDivision.Text = "División (÷)";
+            rbDivision.Location = new Point(20, 55);
+            rbDivision.Size = new Size(90, 20);
+
+            rbPotencia = new RadioButton();
+            rbPotencia.Text = "Potencia (^)";
+            rbPotencia.Location = new Point(120, 55);
+            rbPotencia.Size = new Size(90, 20);
+
+            rbRaiz = new RadioButton();
+            rbRaiz.Text = "Raíz cuadrada (√)";
+            rbRaiz.Location = new Point(220, 55);
+            rbRaiz.Size = new Size(130, 20);
+            rbRaiz.CheckedChanged += RbRaiz_CheckedChanged;
+
+            groupBoxOperaciones.Controls.AddRange(new Control[] 
+            { rbSuma, rbResta, rbMultiplicacion, rbDivision, rbPotencia, rbRaiz });
+
+            // Botones
+            buttonCalcular = new Button();
+            buttonCalcular.Text = "Calcular";
+            buttonCalcular.Location = new Point(150, 230);
+            buttonCalcular.Size = new Size(80, 35);
+            buttonCalcular.BackColor = Color.LightGreen;
+            buttonCalcular.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            buttonCalcular.Click += ButtonCalcular_Click;
+
+            buttonLimpiar = new Button();
+            buttonLimpiar.Text = "Limpiar";
+            buttonLimpiar.Location = new Point(250, 230);
+            buttonLimpiar.Size = new Size(80, 35);
+            buttonLimpiar.BackColor = Color.LightCoral;
+            buttonLimpiar.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+            buttonLimpiar.Click += ButtonLimpiar_Click;
+
+            // Resultado
+            labelResultado = new Label();
+            labelResultado.Text = "Resultado:";
+            labelResultado.Location = new Point(50, 290);
+            labelResultado.Size = new Size(70, 20);
+            labelResultado.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+
+            textBoxResultado = new TextBox();
+            textBoxResultado.Location = new Point(130, 290);
+            textBoxResultado.Size = new Size(200, 25);
+            textBoxResultado.ReadOnly = true;
+            textBoxResultado.BackColor = Color.LightYellow;
+            textBoxResultado.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
+
+            // Historial
+            labelHistorial = new Label();
+            labelHistorial.Text = "Historial de operaciones:";
+            labelHistorial.Location = new Point(50, 330);
+            labelHistorial.Size = new Size(200, 20);
+            labelHistorial.Font = new Font("Microsoft Sans Serif", 10F, FontStyle.Bold);
+
+            listBoxHistorial = new ListBox();
+            listBoxHistorial.Location = new Point(50, 350);
+            listBoxHistorial.Size = new Size(430, 80);
+            listBoxHistorial.BackColor = Color.AliceBlue;
+
+            // Agregar controles al formulario
+            this.Controls.AddRange(new Control[] 
+            {
+                labelTitulo, labelNum1, textBoxNum1, labelNum2, textBoxNum2,
+                groupBoxOperaciones, buttonCalcular, buttonLimpiar,
+                labelResultado, textBoxResultado, labelHistorial, listBoxHistorial
+            });
+
+            // Configuración del formulario
+            this.Size = new Size(550, 480);
+            this.Text = "Operaciones Matemáticas";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.BackColor = Color.LightBlue;
+
+            this.ResumeLayout();
+        }
+
+        private void ValidarNumero_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            // Permitir números, punto decimal, signo negativo y teclas de control
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && 
+                (e.KeyChar != '.') && (e.KeyChar != '-'))
+            {
+                e.Handled = true;
+            }
+
+            // Solo permitir un punto decimal
+            TextBox textBox = sender as TextBox;
+            if ((e.KeyChar == '.') && (textBox.Text.IndexOf('.') > -1))
+            {
+                e.Handled = true;
+            }
+
+            // Solo permitir signo negativo al principio
+            if ((e.KeyChar == '-') && (textBox.SelectionStart != 0))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void RbRaiz_CheckedChanged(object sender, EventArgs e)
+        {
+            // Si se selecciona raíz cuadrada, deshabilitar el segundo número
+            if (rbRaiz.Checked)
+            {
+                textBoxNum2.Enabled = false;
+                labelNum2.Enabled = false;
+            }
+            else
+            {
+                textBoxNum2.Enabled = true;
+                labelNum2.Enabled = true;
+            }
+        }
+
+        private void ButtonCalcular_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(textBoxNum1.Text))
+                {
+                    MessageBox.Show("Por favor ingresa el primer número.", "Error", 
+                                  MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    textBoxNum1.Focus();
+                    return;
+                }
+
+                double num1 = Convert.ToDouble(textBoxNum1.Text);
+                double num2 = 0;
+                double resultado = 0;
+                string operacion = "";
+                string expresion = "";
+
+                if (!rbRaiz.Checked)
+                {
+                    if (string.IsNullOrWhiteSpace(textBoxNum2.Text))
+                    {
+                        MessageBox.Show("Por favor ingresa el segundo número.", "Error", 
+                                      MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        textBoxNum2.Focus();
+                        return;
+                    }
+                    num2 = Convert.ToDouble(textBoxNum2.Text);
+                }
+
+                // Realizar la operación seleccionada
+                if (rbSuma.Checked)
+                {
+                    resultado = num1 + num2;
+                    operacion = "+";
+                    expresion = $"{num1} + {num2} = {resultado}";
+                }
+                else if (rbResta.Checked)
+                {
+                    resultado = num1 - num2;
+                    operacion = "-";
+                    expresion = $"{num1} - {num2} = {resultado}";
+                }
+                else if (rbMultiplicacion.Checked)
+                {
+                    resultado = num1 * num2;
+                    operacion = "×";
+                    expresion = $"{num1} × {num2} = {resultado}";
+                }
+                else if (rbDivision.Checked)
+                {
+                    if (num2 == 0)
+                    {
+                        MessageBox.Show("No se puede dividir por cero.", "Error matemático", 
+                                      MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    resultado = num1 / num2;
+                    operacion = "÷";
+                    expresion = $"{num1} ÷ {num2} = {resultado}";
+                }
+                else if (rbPotencia.Checked)
+                {
+                    resultado = Math.Pow(num1, num2);
+                    operacion = "^";
+                    expresion = $"{num1} ^ {num2} = {resultado}";
+                }
+                else if (rbRaiz.Checked)
+                {
+                    if (num1 < 0)
+                    {
+                        MessageBox.Show("No se puede calcular la raíz cuadrada de un número negativo.", "Error matemático", 
+                                      MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+                    resultado = Math.Sqrt(num1);
+                    operacion = "√";
+                    expresion = $"√{num1} = {resultado}";
+                }
+
+                // Mostrar resultado
+                textBoxResultado.Text = resultado.ToString("F6").TrimEnd('0').TrimEnd('.');
+                
+                // Agregar al historial
+                listBoxHistorial.Items.Insert(0, $"{DateTime.Now:HH:mm:ss} - {expresion}");
+                
+                // Mantener máximo 10 elementos en el historial
+                if (listBoxHistorial.Items.Count > 10)
+                {
+                    listBoxHistorial.Items.RemoveAt(10);
+                }
+
+                // Mostrar mensaje de éxito
+                MessageBox.Show($"Operación realizada exitosamente.\nResultado: {textBoxResultado.Text}", 
+                              "Cálculo completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Por favor ingresa números válidos.", "Error de formato", 
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (OverflowException)
+            {
+                MessageBox.Show("El resultado es demasiado grande para ser calculado.", "Error de desbordamiento", 
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", 
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ButtonLimpiar_Click(object sender, EventArgs e)
+        {
+            textBoxNum1.Clear();
+            textBoxNum2.Clear();
+            textBoxResultado.Clear();
+            listBoxHistorial.Items.Clear();
+            rbSuma.Checked = true;
+            textBoxNum1.Focus();
+            
+            // Rehabilitar controles si estaba seleccionada la raíz
+            textBoxNum2.Enabled = true;
+            labelNum2.Enabled = true;
+        }
+    }
+
+    // Program.cs
+    static class Program
+    {
+        [STAThread]
+        static void Main()
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new FormOperaciones());
+        }
+    }
+}
+                
