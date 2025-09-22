@@ -95,7 +95,7 @@ namespace RealizarOperaciones
             rbRaiz.Size = new Size(130, 20);
             rbRaiz.CheckedChanged += RbRaiz_CheckedChanged;
 
-            groupBoxOperaciones.Controls.AddRange(new Control[] 
+            groupBoxOperaciones.Controls.AddRange(new Control[]
             { rbSuma, rbResta, rbMultiplicacion, rbDivision, rbPotencia, rbRaiz });
 
             // Botones
@@ -142,7 +142,7 @@ namespace RealizarOperaciones
             listBoxHistorial.BackColor = Color.AliceBlue;
 
             // Agregar controles al formulario
-            this.Controls.AddRange(new Control[] 
+            this.Controls.AddRange(new Control[]
             {
                 labelTitulo, labelNum1, textBoxNum1, labelNum2, textBoxNum2,
                 groupBoxOperaciones, buttonCalcular, buttonLimpiar,
@@ -163,7 +163,7 @@ namespace RealizarOperaciones
         private void ValidarNumero_KeyPress(object sender, KeyPressEventArgs e)
         {
             // Permitir números, punto decimal, signo negativo y teclas de control
-            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && 
+            if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) &&
                 (e.KeyChar != '.') && (e.KeyChar != '-'))
             {
                 e.Handled = true;
@@ -204,7 +204,7 @@ namespace RealizarOperaciones
             {
                 if (string.IsNullOrWhiteSpace(textBoxNum1.Text))
                 {
-                    MessageBox.Show("Por favor ingresa el primer número.", "Error", 
+                    MessageBox.Show("Por favor ingresa el primer número.", "Error",
                                   MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     textBoxNum1.Focus();
                     return;
@@ -220,7 +220,7 @@ namespace RealizarOperaciones
                 {
                     if (string.IsNullOrWhiteSpace(textBoxNum2.Text))
                     {
-                        MessageBox.Show("Por favor ingresa el segundo número.", "Error", 
+                        MessageBox.Show("Por favor ingresa el segundo número.", "Error",
                                       MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         textBoxNum2.Focus();
                         return;
@@ -251,7 +251,7 @@ namespace RealizarOperaciones
                 {
                     if (num2 == 0)
                     {
-                        MessageBox.Show("No se puede dividir por cero.", "Error matemático", 
+                        MessageBox.Show("No se puede dividir por cero.", "Error matemático",
                                       MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
@@ -269,7 +269,7 @@ namespace RealizarOperaciones
                 {
                     if (num1 < 0)
                     {
-                        MessageBox.Show("No se puede calcular la raíz cuadrada de un número negativo.", "Error matemático", 
+                        MessageBox.Show("No se puede calcular la raíz cuadrada de un número negativo.", "Error matemático",
                                       MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
@@ -280,10 +280,10 @@ namespace RealizarOperaciones
 
                 // Mostrar resultado
                 textBoxResultado.Text = resultado.ToString("F6").TrimEnd('0').TrimEnd('.');
-                
+
                 // Agregar al historial
                 listBoxHistorial.Items.Insert(0, $"{DateTime.Now:HH:mm:ss} - {expresion}");
-                
+
                 // Mantener máximo 10 elementos en el historial
                 if (listBoxHistorial.Items.Count > 10)
                 {
@@ -291,22 +291,22 @@ namespace RealizarOperaciones
                 }
 
                 // Mostrar mensaje de éxito
-                MessageBox.Show($"Operación realizada exitosamente.\nResultado: {textBoxResultado.Text}", 
+                MessageBox.Show($"Operación realizada exitosamente.\nResultado: {textBoxResultado.Text}",
                               "Cálculo completado", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (FormatException)
             {
-                MessageBox.Show("Por favor ingresa números válidos.", "Error de formato", 
+                MessageBox.Show("Por favor ingresa números válidos.", "Error de formato",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (OverflowException)
             {
-                MessageBox.Show("El resultado es demasiado grande para ser calculado.", "Error de desbordamiento", 
+                MessageBox.Show("El resultado es demasiado grande para ser calculado.", "Error de desbordamiento",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error inesperado: {ex.Message}", "Error", 
+                MessageBox.Show($"Error inesperado: {ex.Message}", "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -319,23 +319,10 @@ namespace RealizarOperaciones
             listBoxHistorial.Items.Clear();
             rbSuma.Checked = true;
             textBoxNum1.Focus();
-            
+
             // Rehabilitar controles si estaba seleccionada la raíz
             textBoxNum2.Enabled = true;
             labelNum2.Enabled = true;
         }
     }
-
-    // Program.cs
-    static class Program
-    {
-        [STAThread]
-        static void Main()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FormOperaciones());
-        }
-    }
 }
-                
